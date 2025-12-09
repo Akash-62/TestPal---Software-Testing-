@@ -1,4 +1,4 @@
-# 🧪 TESTPAL v7.1.0 - AI-Powered Testing Agent
+# 🧪 TESTPAL v7.1.2 - AI-Powered Testing Agent
 ## Framework-Aware Security Analysis | 95%+ Accuracy | Zero False Positives
 ### Created by: Akash S (AI Engineer)
 
@@ -291,7 +291,7 @@ testpal learn import learnings.json
 
 ## 📈 Accuracy Metrics
 
-| Metric | Before v7.0 | After v7.1.0 |
+| Metric | Before v7.0 | After v7.1.2 |
 |--------|-------------|--------------|
 | False Positive Rate | 33% | <5% |
 | True Positive Rate | 72% | 94% |
@@ -391,5 +391,6 @@ If TESTPAL helped you, please ⭐ star the repo!
 ---
 
 **Made with ❤️ by developers, for developers.**
-#   T e s t P a l - - - S o f t w a r e - T e s t i n g -  
+#   T e s t P a l - - - S o f t w a r e - T e s t i n g - 
+ 
  
