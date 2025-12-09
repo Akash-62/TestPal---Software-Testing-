@@ -1,0 +1,44 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test case files (may contain sensitive data)
+testpal/cases/*.md
+!testpal/cases/.gitkeep
+
+# Generated reports
+testpal/reports/*.md
+testpal/reports/*.json
+!testpal/reports/.gitkeep
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# API keys and secrets
+secrets/
+*.key
+*.pem

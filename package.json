@@ -1,0 +1,85 @@
+{
+  "name": "testpal-ai",
+  "version": "7.1.2",
+  "description": "TESTPAL v7.1 - AI-Powered Testing Agent with Hardened Security, Git History Verification, Multi-Factor Confidence, 30+ Secret Patterns (HuggingFace, Anthropic, AWS, etc.), Framework-Aware Analysis, 95%+ accuracy. Created by Akash S",
+  "main": "bin/testpal.js",
+  "bin": {
+    "testpal": "./bin/testpal.js"
+  },
+  "scripts": {
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "start": "node bin/testpal.js"
+  },
+  "keywords": [
+    "testpal",
+    "testing",
+    "qa",
+    "analysis",
+    "automation",
+    "ai-testing",
+    "security-testing",
+    "browser-automation",
+    "self-learning",
+    "machine-learning",
+    "code-analysis",
+    "vulnerability-scanner",
+    "static-analysis",
+    "url-testing",
+    "website-crawler",
+    "seo-analyzer",
+    "accessibility-testing",
+    "framework-aware",
+    "react-testing",
+    "vue-testing",
+    "express-testing",
+    "false-positive-reduction",
+    "performance-testing"
+  ],
+  "author": "Akash S <AI Engineer>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/akashs/testpal-ai.git"
+  },
+  "homepage": "https://github.com/akashs/testpal-ai#readme",
+  "bugs": {
+    "url": "https://github.com/akashs/testpal-ai/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "os": [
+    "win32",
+    "linux",
+    "darwin"
+  ],
+  "dependencies": {
+    "axios": "^1.6.0",
+    "glob": "^10.3.10",
+    "jsdom": "^23.0.0",
+    "puppeteer": "^24.31.0"
+  },
+  "preferGlobal": true,
+  "files": [
+    "bin/",
+    "lib/",
+    "testpal/",
+    "README.md",
+    "LICENSE"
+  ],
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "lib/**/*.js",
+      "!lib/**/*.test.js"
+    ],
+    "testMatch": [
+      "**/test/**/*.test.js"
+    ]
+  },
+  "devDependencies": {
+    "jest": "^30.2.0"
+  }
+}

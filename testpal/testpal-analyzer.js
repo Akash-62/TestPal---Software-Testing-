@@ -1,0 +1,221 @@
+#!/usr/bin/env node
+
+/**
+ * TESTPAL v2.5 ELITE Analyzer
+ * 
+ * Command-line tool for running TESTPAL analysis on test cases
+ * Usage: node testpal-analyzer.js <test-case-file>
+ */
+
+const fs = require('fs');
+const path = require('path');
+
+// ANSI color codes for terminal output
+const colors = {
+  reset: '\x1b[0m',
+  bright: '\x1b[1m',
+  red: '\x1b[31m',
+  green: '\x1b[32m',
+  yellow: '\x1b[33m',
+  blue: '\x1b[34m',
+  magenta: '\x1b[35m',
+  cyan: '\x1b[36m',
+};
+
+// Severity emoji indicators
+const indicators = {
+  critical: '🔴',
+  major: '🟠',
+  minor: '🟡',
+  cosmetic: '🔵',
+  info: 'ℹ️',
+  success: '✅',
+  warning: '⚠️',
+};
+
+class TestPalAnalyzer {
+  constructor() {
+    this.systemPrompt = this.loadSystemPrompt();
+  }
+
+  loadSystemPrompt() {
+    const promptPath = path.join(__dirname, 'testpal-system-prompt.md');
+    if (fs.existsSync(promptPath)) {
+      return fs.readFileSync(promptPath, 'utf-8');
+    }
+    console.warn(`${colors.yellow}${indicators.warning} System prompt not found. Using embedded version.${colors.reset}`);
+    return null;
+  }
+
+  analyzeTestCase(testCaseFile) {
+    console.log(`${colors.cyan}${colors.bright}TESTPAL v2.5 ELITE${colors.reset}`);
+    console.log(`${colors.cyan}═══════════════════════════════════════${colors.reset}\n`);
+
+    // Read test case
+    if (!fs.existsSync(testCaseFile)) {
+      console.error(`${colors.red}Error: Test case file not found: ${testCaseFile}${colors.reset}`);
+      process.exit(1);
+    }
+
+    const testCase = fs.readFileSync(testCaseFile, 'utf-8');
+    console.log(`${colors.blue}${indicators.info} Analyzing: ${path.basename(testCaseFile)}${colors.reset}\n`);
+
+    // Generate report
+    const report = this.generateReport(testCase);
+
+    // Save report
+    const reportsDir = path.join(__dirname, 'reports');
+    if (!fs.existsSync(reportsDir)) {
+      fs.mkdirSync(reportsDir, { recursive: true });
+    }
+
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const reportFile = path.join(reportsDir, `report-${timestamp}.md`);
+    fs.writeFileSync(reportFile, report, 'utf-8');
+
+    console.log(`${colors.green}${indicators.success} Report generated: ${reportFile}${colors.reset}\n`);
+
+    // Display summary
+    this.displaySummary(report);
+  }
+
+  generateReport(testCase) {
+    // This is a template - in production, this would integrate with an AI API
+    const timestamp = new Date().toISOString();
+    
+    return `# TESTPAL Analysis Report
+
+**Generated**: ${timestamp}  
+**Version**: TESTPAL v2.5 ELITE
+
+---
+
+## Executive Summary
+
+[Analysis requires AI integration - see test case below for manual review]
+
+**Status**: Pending AI Analysis  
+**Recommended Action**: Review test case and apply TESTPAL methodology manually or integrate with AI service
+
+---
+
+## Test Case Input
+
+\`\`\`markdown
+${testCase}
+\`\`\`
+
+---
+
+## Analysis Instructions
+
+To complete this analysis, process the above test case using the TESTPAL v2.5 ELITE system prompt with focus on:
+
+1. **Input Handling Protocol**
+   - Identify available artifacts
+   - Assess missing information
+   - State assumptions explicitly
+
+2. **Testing Capabilities Assessment**
+   - Classify test type (functional, performance, security, etc.)
+   - Apply relevant testing frameworks
+   - Conduct root cause investigation
+
+3. **Confidence Calibration**
+   - Evaluate evidence quality
+   - Assign confidence score (0.0-1.0)
+   - Justify confidence level
+
+4. **Bug Prioritization**
+   - Assess severity (Critical/Major/Minor/Cosmetic)
+   - Determine priority (P0/P1/P2/P3)
+   - Evaluate user impact
+
+5. **Structured Output Generation**
+   - Executive Summary (3-5 lines)
+   - Human Explanation (6-10 lines)
+   - Technical Deep Dive
+   - JSON Report (complete schema)
+   - Suggested Fix with code patches
+   - Regression test recommendations
+
+---
+
+## Integration Options
+
+### Option 1: Manual Analysis
+Use the TESTPAL system prompt to manually analyze this test case following all protocols and frameworks.
+
+### Option 2: AI Service Integration
+Integrate this tool with:
+- OpenAI API (GPT-4)
+- Anthropic Claude API
+- Google Gemini API
+- Other LLM services
+
+### Option 3: Custom Implementation
+Build custom analysis logic based on TESTPAL methodology:
+- Pattern matching for common issues
+- Static code analysis
+- Log parsing and error detection
+- Performance metrics analysis
+
+---
+
+## Next Steps
+
+1. Review test case artifacts
+2. Apply TESTPAL analysis methodology
+3. Generate structured report with confidence scores
+4. Provide actionable fixes
+5. Create regression test recommendations
+
+---
+
+## TESTPAL Methodology Reference
+
+See \`testpal-system-prompt.md\` for complete methodology including:
+- Input handling protocols
+- Testing frameworks
+- Root cause investigation
+- Confidence calibration scales
+- Bug prioritization framework
+- Performance analysis guidelines
+- Output requirements
+- Common scenario handling
+
+---
+
+*Report generated by TESTPAL v2.5 ELITE Analyzer*
+`;
+  }
+
+  displaySummary(report) {
+    console.log(`${colors.bright}Summary:${colors.reset}`);
+    console.log(`${colors.yellow}⏳ Status: Pending AI Integration${colors.reset}`);
+    console.log(`\nTo complete analysis:`);
+    console.log(`1. Review the generated report`);
+    console.log(`2. Apply TESTPAL methodology manually, or`);
+    console.log(`3. Integrate with AI service (OpenAI, Claude, Gemini)`);
+    console.log(`\nSee: testpal-system-prompt.md for full methodology\n`);
+  }
+}
+
+// CLI Entry Point
+if (require.main === module) {
+  const args = process.argv.slice(2);
+  
+  if (args.length === 0) {
+    console.log(`${colors.cyan}${colors.bright}TESTPAL v2.5 ELITE Analyzer${colors.reset}`);
+    console.log(`\nUsage: node testpal-analyzer.js <test-case-file>\n`);
+    console.log(`Example:`);
+    console.log(`  node testpal-analyzer.js testpal/cases/case-001.md\n`);
+    process.exit(0);
+  }
+
+  const testCaseFile = args[0];
+  const analyzer = new TestPalAnalyzer();
+  analyzer.analyzeTestCase(testCaseFile);
+}
+
+module.exports = TestPalAnalyzer;
